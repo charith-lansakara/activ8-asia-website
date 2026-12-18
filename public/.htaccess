@@ -1,0 +1,171 @@
+# =====================================================================
+# Activ8 Asia: Apache / LiteSpeed rules for the static export (cPanel)
+# Next.js copies this file from /public into /out on every build.
+# =====================================================================
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) www -> https non-www (one canonical host, one hop)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # 2) Always HTTPS (also works behind Cloudflare / a proxy)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 3) OLD WEBSITE URLs -> NEW PAGES (301, permanent)
+  #    Google still shows pages from the old website (e.g. "Our Services" /services/ and
+  #    "About Us" /about-us/ in the sitelinks). These send visitors and Google to the new
+  #    pages (the same links as the main menu and footer). Add a line for any other old URL
+  #    listed in Search Console > Pages > Not found (404).
+
+  # --- hub URLs with no page of their own ---
+  RewriteRule ^company/?$ https://%{HTTP_HOST}/company/about-us/ [R=301,L,NC]
+  RewriteRule ^resources/?$ https://%{HTTP_HOST}/resources/blog/ [R=301,L,NC]
+
+  # --- old website service pages -> Solutions ---
+  RewriteRule ^(services|our-services|service|what-we-do|complete-business-solutions|bpo-services|outsourcing-services|solution)/?$ https://%{HTTP_HOST}/solutions/ [R=301,L,NC]
+  RewriteRule ^(call-answering-services|call-answering-services-in-asia|contact-centre-services|contact-center-services|call-centre-services|call-center-services)/?$ https://%{HTTP_HOST}/solutions/customer-experience-solutions/contact-centre-operations/ [R=301,L,NC]
+  RewriteRule ^(live-chat-support-solutions|chat-support-services|email-support-services|social-media-support-services)/?$ https://%{HTTP_HOST}/solutions/customer-experience-solutions/omni-channel-customer-operations/ [R=301,L,NC]
+  RewriteRule ^(customer-support-services|customer-service-outsourcing)/?$ https://%{HTTP_HOST}/solutions/customer-experience-solutions/customer-support-services/ [R=301,L,NC]
+  RewriteRule ^(b2b-lead-generation|lead-generation|telemarketing-services|outbound-call-center-services)/?$ https://%{HTTP_HOST}/solutions/customer-experience-solutions/inbound-and-outbound-operations/ [R=301,L,NC]
+  RewriteRule ^(payroll-processing-services|accounting-services|bookkeeping-services|debt-recovery-services)/?$ https://%{HTTP_HOST}/solutions/business-process-outsourcing-bpo/accounting-and-finance-services/ [R=301,L,NC]
+  RewriteRule ^(data-entry-services|data-processing-services)/?$ https://%{HTTP_HOST}/solutions/business-process-outsourcing-bpo/data-processing-and-operational-support/ [R=301,L,NC]
+  RewriteRule ^(manpower-solutions-services|manpower-solutions|recruitment-services|staffing-services)/?$ https://%{HTTP_HOST}/solutions/managed-operational-solutions/dedicated-resource-models/ [R=301,L,NC]
+  # /services/<pillar>/<service>/ (older /services/ naming) -> same path under /solutions/
+  RewriteRule ^services/(customer-experience-solutions|business-process-outsourcing-bpo|operational-enablement-solutions|managed-operational-solutions)/(.*)$ https://%{HTTP_HOST}/solutions/$1/$2 [R=301,L,NC]
+  RewriteCond %{DOCUMENT_ROOT}/solutions/$2/index.html -f
+  RewriteRule ^(services|our-services|service)/([^/]+)/?$ https://%{HTTP_HOST}/solutions/$2/ [R=301,L,NC]
+  RewriteRule ^(services|our-services|service)/.+$ https://%{HTTP_HOST}/solutions/ [R=301,L,NC]
+
+  # --- Company (menu: About Us, Careers, Life at Activ8 Asia, CSR & Community, Global Presence) ---
+  RewriteRule ^(about|about-us|aboutus|who-we-are|our-story|why-activ8-asia|leadership|our-team|team)/?$ https://%{HTTP_HOST}/company/about-us/ [R=301,L,NC]
+  RewriteRule ^company/why-activ8-asia/?$ https://%{HTTP_HOST}/company/about-us/ [R=301,L,NC]
+  RewriteRule ^(global-presence|locations|our-offices|offices)/?$ https://%{HTTP_HOST}/company/global-presence/ [R=301,L,NC]
+  RewriteRule ^(csr|csr-community|community|corporate-social-responsibility)/?$ https://%{HTTP_HOST}/company/csr-community/ [R=301,L,NC]
+  RewriteCond %{DOCUMENT_ROOT}/company/csr-community/$2/index.html -f
+  RewriteRule ^(csr|csr-community)/([^/]+)/?$ https://%{HTTP_HOST}/company/csr-community/$2/ [R=301,L,NC]
+  RewriteRule ^(life-at-activ8|life-at-activ8-asia|life|culture)/?$ https://%{HTTP_HOST}/company/life-at-activ8-asia/ [R=301,L,NC]
+  RewriteCond %{DOCUMENT_ROOT}/company/life-at-activ8-asia/$2/index.html -f
+  RewriteRule ^(life-at-activ8|life-at-activ8-asia)/([^/]+)/?$ https://%{HTTP_HOST}/company/life-at-activ8-asia/$2/ [R=301,L,NC]
+  RewriteRule ^(careers|career|jobs|vacancies)/?$ https://%{HTTP_HOST}/company/careers/ [R=301,L,NC]
+  RewriteCond %{DOCUMENT_ROOT}/company/careers/$2/index.html -f
+  RewriteRule ^(careers|career|jobs)/([^/]+)/?$ https://%{HTTP_HOST}/company/careers/$2/ [R=301,L,NC]
+  RewriteRule ^(careers|career|jobs)/.+$ https://%{HTTP_HOST}/company/careers/ [R=301,L,NC]
+
+  # --- Contact ---
+  RewriteRule ^(contact|contactus|get-in-touch)/?$ https://%{HTTP_HOST}/contact-us/ [R=301,L,NC]
+
+  # --- Resources (menu: Blog, Case Studies, Glossary, FAQs) ---
+  RewriteRule ^(blog|blogs|news|insights)/?$ https://%{HTTP_HOST}/resources/blog/ [R=301,L,NC]
+  RewriteCond %{DOCUMENT_ROOT}/resources/blog/$2/index.html -f
+  RewriteRule ^(blog|blogs|news|insights)/([^/]+)/?$ https://%{HTTP_HOST}/resources/blog/$2/ [R=301,L,NC]
+  RewriteRule ^(blog|blogs|news|insights)/.+$ https://%{HTTP_HOST}/resources/blog/ [R=301,L,NC]
+  RewriteRule ^(case-studies|case-study)/?$ https://%{HTTP_HOST}/resources/case-studies/ [R=301,L,NC]
+  RewriteCond %{DOCUMENT_ROOT}/resources/case-studies/$2/index.html -f
+  RewriteRule ^(case-studies|case-study)/([^/]+)/?$ https://%{HTTP_HOST}/resources/case-studies/$2/ [R=301,L,NC]
+  RewriteRule ^(faq|faqs)/?$ https://%{HTTP_HOST}/resources/faqs/ [R=301,L,NC]
+  RewriteRule ^glossary/?$ https://%{HTTP_HOST}/resources/glossary/ [R=301,L,NC]
+
+  # --- Legal ---
+  RewriteRule ^(privacy|privacy-notice)/?$ https://%{HTTP_HOST}/privacy-policy/ [R=301,L,NC]
+  RewriteRule ^(terms|terms-and-conditions|terms-of-use|terms-of-service)/?$ https://%{HTTP_HOST}/terms-conditions/ [R=301,L,NC]
+
+  # --- Industries (menu: 4 sector pages) ---
+  RewriteRule ^(industry|industries-we-serve)/?$ https://%{HTTP_HOST}/industries/ [R=301,L,NC]
+  RewriteRule ^industry/(regulated-financial|regulated-financial-bpo-services)/?$ https://%{HTTP_HOST}/industries/regulated-financial/ [R=301,L,NC]
+  RewriteRule ^industry/(consumer-commerce|consumer-commerce-bpo-services)/?$ https://%{HTTP_HOST}/industries/consumer-commerce/ [R=301,L,NC]
+  RewriteRule ^industry/(technology-saas-services|technology-services-bpo)/?$ https://%{HTTP_HOST}/industries/technology-saas-services/ [R=301,L,NC]
+  RewriteRule ^industry/(infrastructure-operations|infrastructure-operations-bpo-services)/?$ https://%{HTTP_HOST}/industries/infrastructure-operations/ [R=301,L,NC]
+
+  # --- Industry pages not built yet -> their card on the sector page (same link as the menu) ---
+  #     302 (temporary) and only while the page is missing: once a page is built, its real URL works automatically.
+  RewriteCond %{DOCUMENT_ROOT}/industries/regulated-financial/financial-services-bpo/index.html !-f
+  RewriteRule ^(industries/regulated-financial|industries|industry)?/?financial-services-bpo/?$ https://%{HTTP_HOST}/industries/regulated-financial/#industry-financial-services-bpo [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/regulated-financial/insurance-outsourcing-services/index.html !-f
+  RewriteRule ^(industries/regulated-financial|industries|industry)?/?insurance-outsourcing-services/?$ https://%{HTTP_HOST}/industries/regulated-financial/#industry-insurance-outsourcing-services [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/regulated-financial/healthcare-bpo-services/index.html !-f
+  RewriteRule ^(industries/regulated-financial|industries|industry)?/?healthcare-bpo-services/?$ https://%{HTTP_HOST}/industries/regulated-financial/#industry-healthcare-bpo-services [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/regulated-financial/fintech-bpo/index.html !-f
+  RewriteRule ^(industries/regulated-financial|industries|industry)?/?fintech-bpo/?$ https://%{HTTP_HOST}/industries/regulated-financial/#industry-fintech-bpo [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/consumer-commerce/ecommerce-bpo/index.html !-f
+  RewriteRule ^(industries/consumer-commerce|industries|industry)?/?ecommerce-bpo/?$ https://%{HTTP_HOST}/industries/consumer-commerce/#industry-ecommerce-bpo [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/consumer-commerce/travel-hospitality-bpo/index.html !-f
+  RewriteRule ^(industries/consumer-commerce|industries|industry)?/?travel-hospitality-bpo/?$ https://%{HTTP_HOST}/industries/consumer-commerce/#industry-travel-hospitality-bpo [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/consumer-commerce/real-estate-bpo/index.html !-f
+  RewriteRule ^(industries/consumer-commerce|industries|industry)?/?real-estate-bpo/?$ https://%{HTTP_HOST}/industries/consumer-commerce/#industry-real-estate-bpo [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/consumer-commerce/marketplace-bpo-services/index.html !-f
+  RewriteRule ^(industries/consumer-commerce|industries|industry)?/?marketplace-bpo-services/?$ https://%{HTTP_HOST}/industries/consumer-commerce/#industry-marketplace-bpo-services [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/technology-saas-services/technology-saas-bpo/index.html !-f
+  RewriteRule ^(industries/technology-saas-services|industries|industry)?/?technology-saas-bpo/?$ https://%{HTTP_HOST}/industries/technology-saas-services/#industry-technology-saas-bpo [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/technology-saas-services/professional-services-outsourcing/index.html !-f
+  RewriteRule ^(industries/technology-saas-services|industries|industry)?/?professional-services-outsourcing/?$ https://%{HTTP_HOST}/industries/technology-saas-services/#industry-professional-services-outsourcing [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/technology-saas-services/telecommunication-bpo/index.html !-f
+  RewriteRule ^(industries/technology-saas-services|industries|industry)?/?telecommunication-bpo/?$ https://%{HTTP_HOST}/industries/technology-saas-services/#industry-telecommunication-bpo [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/technology-saas-services/education-bpo/index.html !-f
+  RewriteRule ^(industries/technology-saas-services|industries|industry)?/?education-bpo/?$ https://%{HTTP_HOST}/industries/technology-saas-services/#industry-education-bpo [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/infrastructure-operations/transportation-bpo-services/index.html !-f
+  RewriteRule ^(industries/infrastructure-operations|industries|industry)?/?transportation-bpo-services/?$ https://%{HTTP_HOST}/industries/infrastructure-operations/#industry-transportation-bpo-services [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/infrastructure-operations/logistics-bpo-services/index.html !-f
+  RewriteRule ^(industries/infrastructure-operations|industries|industry)?/?logistics-bpo-services/?$ https://%{HTTP_HOST}/industries/infrastructure-operations/#industry-logistics-bpo-services [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/infrastructure-operations/builder-support-bpo-services/index.html !-f
+  RewriteRule ^(industries/infrastructure-operations|industries|industry)?/?builder-support-bpo-services/?$ https://%{HTTP_HOST}/industries/infrastructure-operations/#industry-builder-support-bpo-services [R=302,L,NC,NE]
+  RewriteCond %{DOCUMENT_ROOT}/industries/infrastructure-operations/utilities-bpo-services/index.html !-f
+  RewriteRule ^(industries/infrastructure-operations|industries|industry)?/?utilities-bpo-services/?$ https://%{HTTP_HOST}/industries/infrastructure-operations/#industry-utilities-bpo-services [R=302,L,NC,NE]
+
+  # --- Solutions URLs used in the SEO spreadsheet that differ from the built pages ---
+  RewriteRule ^solutions/customer-experience-solutions/inbound-outbound-operations/?$ https://%{HTTP_HOST}/solutions/customer-experience-solutions/inbound-and-outbound-operations/ [R=301,L,NC]
+  RewriteRule ^solutions/customer-experience-solutions/cx-management/?$ https://%{HTTP_HOST}/solutions/customer-experience-solutions/customer-experience-cx-management/ [R=301,L,NC]
+  RewriteRule ^solutions/customer-experience-solutions/helpdesk-customer-engagement-support/?$ https://%{HTTP_HOST}/solutions/customer-experience-solutions/helpdesk-and-customer-engagement-support/ [R=301,L,NC]
+  RewriteRule ^solutions/business-process-outsourcing/?$ https://%{HTTP_HOST}/solutions/business-process-outsourcing-bpo/ [R=301,L,NC]
+  RewriteRule ^solutions/business-process-outsourcing/accounting-finance-support/?$ https://%{HTTP_HOST}/solutions/business-process-outsourcing-bpo/accounting-and-finance-services/ [R=301,L,NC]
+  RewriteRule ^solutions/business-process-outsourcing/revenue-cycle-management/?$ https://%{HTTP_HOST}/solutions/business-process-outsourcing-bpo/revenue-cycle-management-rcm/ [R=301,L,NC]
+  RewriteRule ^solutions/business-process-outsourcing/background-verification-services/?$ https://%{HTTP_HOST}/solutions/business-process-outsourcing-bpo/verification-and-background-verification-services/ [R=301,L,NC]
+  RewriteRule ^solutions/business-process-outsourcing/data-processing-operational-support/?$ https://%{HTTP_HOST}/solutions/business-process-outsourcing-bpo/data-processing-and-operational-support/ [R=301,L,NC]
+  RewriteRule ^solutions/business-process-outsourcing/([^/]+)/?$ https://%{HTTP_HOST}/solutions/business-process-outsourcing-bpo/$1/ [R=301,L,NC]
+  RewriteRule ^solutions/operational-enablement-solutions/crm-enablement/?$ https://%{HTTP_HOST}/solutions/operational-enablement-solutions/crm-enablement-services/ [R=301,L,NC]
+
+  # 4) Add the trailing slash to page URLs (matches trailingSlash: true and the canonical tags)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,5}$
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [L,R=301]
+</IfModule>
+
+# Correct content types for the SEO files
+<IfModule mod_mime.c>
+  AddType application/xml .xml
+  AddType text/plain .txt
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Caching: pages always fresh, build files and images cached
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpe?g|webp|svg|gif|ico|mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  # HSTS: browsers always use HTTPS for activ8.asia and its subdomains (1 year)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

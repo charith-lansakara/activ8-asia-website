@@ -1,0 +1,167 @@
+[
+  {
+    "id": "customer-experience-solutions",
+    "title": "Customer Experience Solutions",
+    "shortTitle": "Customer Experience Solutions",
+    "description": "Outsourced customer experience solutions from Activ8 Asia. Contact centre, customer…",
+    "href": "/solutions/customer-experience-solutions/",
+    "icon": "headset",
+    "solutions": [
+      {
+        "id": "customer-experience-solutions-contact-centre-operations",
+        "label": "Contact Centre Operations",
+        "href": "/solutions/customer-experience-solutions/contact-centre-operations/"
+      },
+      {
+        "id": "customer-experience-solutions-customer-support-services",
+        "label": "Customer Support Services",
+        "href": "/solutions/customer-experience-solutions/customer-support-services/"
+      },
+      {
+        "id": "customer-experience-solutions-inbound-and-outbound-operations",
+        "label": "Inbound and Outbound Operations",
+        "href": "/solutions/customer-experience-solutions/inbound-and-outbound-operations/"
+      },
+      {
+        "id": "customer-experience-solutions-customer-experience-cx-management",
+        "label": "Customer Experience (CX) Management",
+        "href": "/solutions/customer-experience-solutions/customer-experience-cx-management/"
+      },
+      {
+        "id": "customer-experience-solutions-helpdesk-and-customer-engagement-support",
+        "label": "Helpdesk & Customer Engagement Support",
+        "href": "/solutions/customer-experience-solutions/helpdesk-and-customer-engagement-support/"
+      },
+      {
+        "id": "customer-experience-solutions-omni-channel-customer-operations",
+        "label": "Omni-Channel Customer Operations",
+        "href": "/solutions/customer-experience-solutions/omni-channel-customer-operations/"
+      },
+      {
+        "id": "customer-experience-solutions-agentic-ai-solutions",
+        "label": "Agentic AI Solutions",
+        "href": "/solutions/customer-experience-solutions/agentic-ai-solutions/"
+      }
+    ]
+  },
+  {
+    "id": "business-process-outsourcing-bpo",
+    "title": "Business Process Outsourcing (BPO)",
+    "shortTitle": "Business Process Outsourcing (BPO)",
+    "description": "BPO services from Activ8 Asia. Back office, administrative, finance, RCM, verification…",
+    "href": "/solutions/business-process-outsourcing-bpo/",
+    "icon": "layers",
+    "solutions": [
+      {
+        "id": "business-process-outsourcing-bpo-back-office-operations",
+        "label": "Back Office Operations",
+        "href": "/solutions/business-process-outsourcing-bpo/back-office-operations/"
+      },
+      {
+        "id": "business-process-outsourcing-bpo-administrative-processing",
+        "label": "Administrative Processing",
+        "href": "/solutions/business-process-outsourcing-bpo/administrative-processing/"
+      },
+      {
+        "id": "business-process-outsourcing-bpo-accounting-and-finance-services",
+        "label": "Accounting & Finance Services",
+        "href": "/solutions/business-process-outsourcing-bpo/accounting-and-finance-services/"
+      },
+      {
+        "id": "business-process-outsourcing-bpo-revenue-cycle-management-rcm",
+        "label": "Revenue Cycle Management (RCM)",
+        "href": "/solutions/business-process-outsourcing-bpo/revenue-cycle-management-rcm/"
+      },
+      {
+        "id": "business-process-outsourcing-bpo-verification-and-background-verification-services",
+        "label": "Verification & Background Verification Services",
+        "href": "/solutions/business-process-outsourcing-bpo/verification-and-background-verification-services/"
+      },
+      {
+        "id": "business-process-outsourcing-bpo-data-processing-and-operational-support",
+        "label": "Data Processing & Operational Support",
+        "href": "/solutions/business-process-outsourcing-bpo/data-processing-and-operational-support/"
+      },
+      {
+        "id": "business-process-outsourcing-bpo-business-support-services",
+        "label": "Business Support Services",
+        "href": "/solutions/business-process-outsourcing-bpo/business-support-services/"
+      }
+    ]
+  },
+  {
+    "id": "operational-enablement-solutions",
+    "title": "Operational Enablement Solutions",
+    "shortTitle": "Operational Enablement Solutions",
+    "description": "Operational enablement solutions from Activ8 Asia. CRM enablement, 3CX communications…",
+    "href": "/solutions/operational-enablement-solutions/",
+    "icon": "bolt",
+    "solutions": [
+      {
+        "id": "operational-enablement-solutions-crm-enablement-services",
+        "label": "CRM Enablement Services",
+        "href": "/solutions/operational-enablement-solutions/crm-enablement-services/"
+      },
+      {
+        "id": "operational-enablement-solutions-3cx-communication-solutions",
+        "label": "3CX Communication Solutions",
+        "href": "/solutions/operational-enablement-solutions/3cx-communication-solutions/"
+      },
+      {
+        "id": "operational-enablement-solutions-workflow-automation",
+        "label": "Workflow Automation",
+        "href": "/solutions/operational-enablement-solutions/workflow-automation/"
+      },
+      {
+        "id": "operational-enablement-solutions-ai-enabled-operational-support",
+        "label": "AI-Enabled Operational Support",
+        "href": "/solutions/operational-enablement-solutions/ai-enabled-operational-support/"
+      },
+      {
+        "id": "operational-enablement-solutions-reporting-and-operational-analytics",
+        "label": "Reporting & Operational Analytics",
+        "href": "/solutions/operational-enablement-solutions/reporting-and-operational-analytics/"
+      },
+      {
+        "id": "operational-enablement-solutions-process-optimization-support",
+        "label": "Process Optimization Support",
+        "href": "/solutions/operational-enablement-solutions/process-optimization-support/"
+      }
+    ]
+  },
+  {
+    "id": "managed-operational-solutions",
+    "title": "Managed Operational Solutions",
+    "shortTitle": "Managed Operational Solutions",
+    "description": "Managed operational solutions from Activ8 Asia. Dedicated resources, managed operations…",
+    "href": "/solutions/managed-operational-solutions/",
+    "icon": "users",
+    "solutions": [
+      {
+        "id": "managed-operational-solutions-dedicated-resource-models",
+        "label": "Dedicated Resource Models",
+        "href": "/solutions/managed-operational-solutions/dedicated-resource-models/"
+      },
+      {
+        "id": "managed-operational-solutions-scalable-workforce-solutions",
+        "label": "Scalable Workforce Solutions",
+        "href": "/solutions/managed-operational-solutions/scalable-workforce-solutions/"
+      },
+      {
+        "id": "managed-operational-solutions-process-outsourcing-partnerships",
+        "label": "Process Outsourcing Partnerships",
+        "href": "/solutions/managed-operational-solutions/process-outsourcing-partnerships/"
+      },
+      {
+        "id": "managed-operational-solutions-custom-operational-delivery-models",
+        "label": "Custom Operational Delivery Models",
+        "href": "/solutions/managed-operational-solutions/custom-operational-delivery-models/"
+      },
+      {
+        "id": "managed-operational-solutions-ai-cx-solutions",
+        "label": "AI CX Solutions",
+        "href": "/solutions/managed-operational-solutions/ai-cx-solutions/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,187 @@
+/* =========================
+All the variables are added here
+Updated to match Activ8 Asia Digital Brand Tool Kit
+=========================== */
+@theme inline {
+  /* =============== FONTS =============== */
+  --font-heading: var(--font-figtree), sans-serif;
+  --font-body: var(--font-poppins), sans-serif;
+
+  /* =====================================================================
+     BRAND PALETTE — Activ8 Asia Digital Brand Tool Kit
+     ---------------------------------------------------------------------
+     USAGE RULES
+     • Purple is the dominant brand colour (headings accents, icons, panels).
+     • brand-cta (#fc4747) ONLY for CTAs, buttons and small highlights —
+       never large areas. Use bold, large text on it for contrast.
+     • Text/icons on white: use brand-secondary-dark (AA contrast),
+       NOT brand-secondary (#a55ccd is too light for small text on white).
+     • No colours outside this palette.
+     ===================================================================== */
+
+  /* Primary — deep purple (dominant) */
+  --color-brand-primary: #39184a;
+  --color-brand-primary-700: #2b1238; /* hover / pressed on primary */
+  --color-brand-primary-900: #1c0b25; /* deep dark sections, footer */
+
+  /* Secondary — purple */
+  --color-brand-secondary: #a55ccd;
+  --color-brand-secondary-dark: #7f449f; /* text, links, icons on light bg (AA) */
+  --color-brand-secondary-light: #c99de1; /* text/icons on dark bg */
+  --color-brand-secondary-200: #e6d2f1; /* borders on light bg */
+  --color-brand-secondary-100: #f2e7f8; /* tinted panels, pills, icon tiles */
+  --color-brand-secondary-50: #f8f2fb; /* subtle fills, input bg */
+
+  /* Accent — brand red */
+  --color-brand-accent: #fc4747;
+  --color-brand-accent-soft: #ffe3e3;
+
+  /* CTA — brand red (buttons / highlights only) */
+  --color-brand-cta: #fc4747;
+  --color-brand-cta-hover: #fd6a6a;
+  --color-brand-cta-soft: #ffe3e3; /* soft highlight fills */
+  --color-brand-cta-dark: #c62f2f; /* red text on soft fill (AA on #ffe3e3) */
+
+  /* Neutrals */
+  --color-neutral-dark: #333333;
+  --color-neutral-light: #f5f5f5;
+  --color-neutral-white: #ffffff;
+
+  /* =============== COLORS (existing system — unchanged) =============== */
+  /* Orange scale — kept because existing template classes (btn-primary, etc.) reference it */
+  --color-primary-50: #fff4e0;
+  --color-primary-100: #ffe6b8;
+  --color-primary-200: #ffcd70;
+  --color-primary-300: #ffb833;
+  --color-primary-400: #ffa600;
+  --color-primary-500: #f6a000;
+  --color-primary-600: #cc8500;
+  --color-primary-700: #a36a00;
+  --color-primary-800: #7a5000;
+
+  /* Neutral ink pair used throughout the codebase — keep neutral */
+  --color-secondary: #333333;
+  --color-accent: #ffffff;
+  --color-split-text: #333333;
+
+  --color-highlight-secondary: var(--color-brand-secondary);
+  --color-highlight-accent: var(--color-brand-accent);
+
+  --color-primary-pastel: #e1dce4;
+  --color-primary-pastel-border: #baaec0;
+  --color-secondary-pastel: var(--color-brand-secondary-100);
+  --color-secondary-pastel-border: var(--color-brand-secondary-light);
+  --color-accent-pastel: var(--color-brand-accent-soft);
+  --color-accent-pastel-border: #febfbf;
+
+  --color-background-1: #ffffff;
+  --color-background-2: #fafafa;
+  --color-background-3: #f5f5f5;
+  --color-background-4: #ededed;
+  --color-background-5: #1a1a1a;
+  --color-background-6: #121212;
+  --color-background-7: #262626;
+  --color-background-8: #0d0d0d;
+  --color-background-9: #333333;
+  --color-background-10: #ebebeb;
+  --color-background-11: #8a8a8a;
+  --color-background-12: #eaeceb;
+  --color-stroke-1: #e5e5e5;
+  --color-stroke-2: #e3e7ed;
+  --color-stroke-3: #d9d9d9;
+  --color-stroke-4: #f5f5f5;
+  --color-stroke-5: #333333;
+  --color-stroke-6: #404040;
+  --color-stroke-7: #4d4d4d;
+  --color-stroke-8: #595959;
+  --color-stroke-9: var(--color-background-8);
+  --color-stroke-10: #333333;
+
+  --color-ns-yellow: #ffd60a;
+  --color-ns-yellow-light: #fff9da;
+  --color-ns-yellow-dark: #b29607;
+  --color-ns-green: #16a34a;
+  --color-ns-green-light: #dcf1e4;
+  --color-ns-green-dark: #0f7234;
+  --color-ns-red: #dc2626;
+  --color-ns-red-light: #fadede;
+  --color-ns-red-dark: #9a1b1b;
+  --color-ns-cyan: #06b6d4;
+  --color-ns-cyan-light: #daf4f9;
+  --color-ns-cyan-dark: #047f94;
+  --color-ns-ivory: #f4efe7;
+  --color-ns-linen: #f5f1ea;
+  --color-ns-linen-dark: #dcd3ca;
+  --color-ns-oatmeal: #d8cab8;
+  --color-ns-oatmeal-dark: #b8ac9c;
+
+  --color-gradient-1: linear-gradient(135deg, #7f449f 0%, #fc4747 100%);
+  --color-gradient-2: linear-gradient(135deg, #fc4747 0%, #7f449f 100%);
+  --color-gradient-3: linear-gradient(135deg, #c99de1 0%, #fc4747 100%);
+  --color-gradient-4: linear-gradient(135deg, #f4efe7 0%, #7f449f 100%);
+  --color-gradient-5: linear-gradient(165deg, rgba(255, 255, 255, 0.5) 0.51%, rgba(255, 255, 255, 0) 64.43%);
+  --color-gradient-6: linear-gradient(#c99de1 0%, #7f449f 100%);
+  --color-gradient-7: linear-gradient(#ffffff 0%, #e0c6ee 100%);
+  --color-gradient-8: linear-gradient(156deg, #ffffff 32.92%, #7f449f 91%);
+  --color-gradient-9: linear-gradient(156deg, #e0c6ee 32.92%, #fc4747 91%);
+  --color-gradient-10: linear-gradient(135deg, #c99de1 0%, #7f449f 100%);
+  --color-gradient-11: linear-gradient(179deg, rgba(255, 255, 255, 0) 0.68%, #fff 79.47%);
+  --color-gradient-12: radial-gradient(73.01% 80.77% at 19.23% 47.79%, #7f449f 0%, rgba(57, 24, 74, 0) 100%);
+  --color-gradient-13: linear-gradient(156deg, #fff 32.92%, #f4efe7 91%);
+  /* brand gradients */
+  --color-gradient-brand: linear-gradient(135deg, #39184a 0%, #7f449f 60%, #a55ccd 100%);
+  --color-gradient-brand-text: linear-gradient(90deg, #7f449f 0%, #a55ccd 100%);
+
+  /* =============== TYPOGRAPHY =============== */
+  --text-heading-1: 4.25rem;
+  --text-heading-1--line-height: 110%;
+  --text-heading-2: 3.25rem;
+  --text-heading-2--line-height: 120%;
+  --text-heading-3: 2.5rem;
+  --text-heading-3--line-height: 120%;
+  --text-heading-4: 2rem;
+  --text-heading-4--line-height: 130%;
+  --text-heading-5: 1.5rem;
+  --text-heading-5--line-height: 140%;
+  --text-heading-6: 1.25rem;
+  --text-heading-6--line-height: 140%;
+  --text-tagline-1: 1rem;
+  --text-tagline-1--line-height: 150%;
+  --text-tagline-2: 0.875rem;
+  --text-tagline-2--line-height: 150%;
+  --text-tagline-3: 0.75rem;
+  --text-tagline-3--line-height: 150%;
+
+  /* blur */
+  --blur-ns-badge-blur: 17.228288650512695px;
+
+  /* =============== ease =============== */
+  --team-ease-1: cubic-bezier(10.34, 10.56, 0.64, 40);
+
+  /* ==========BREAKPOINTS========== */
+  --breakpoint-lp: 1440px;
+
+  /* ==========Shadows========== */
+  --shadow-1: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+  --shadow-2: 0px 10px 20px -5px rgba(28, 34, 43, 0.05), 0px 20px 65px -5px rgba(28, 34, 43, 0.05);
+  --shadow-3: 0px 25px 80px -12px rgba(28, 34, 43, 0.1);
+  --shadow-4: 0px 10px 20px -5px rgba(28, 34, 43, 0.05), 0px 20px 65px -5px rgba(28, 34, 43, 0.05);
+  --shadow-5: 0px 25px 80px -12px rgba(28, 34, 43, 0.1);
+  --shadow-6: 0px 44px 64px 0px rgba(29, 32, 35, 0.16);
+  --shadow-7: 0px 4px 6px -1px rgba(28, 34, 43, 0.1), 0px 2px 4px -1px rgba(28, 34, 43, 0.05);
+  --shadow-8: 0px 12.5px 40px -6px rgba(28, 34, 43, 0.1);
+  --shadow-9: 0px 1px 2px 0px rgba(28, 34, 43, 0.05);
+  --shadow-10: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  --shadow-11: 0px 12px 20px rgba(165, 92, 205, 0.16);
+  --shadow-12: 0px 1px 2px 0px rgba(16, 24, 40, 0.26);
+  --shadow-13: 0 7.818px 15.637px -3.909px rgba(28, 34, 43, 0.05), 0 15.637px 50.819px -3.909px rgba(28, 34, 43, 0.05);
+  --shadow-14: 0 1px 2px 0 rgba(16, 24, 40, 0.06);
+  --shadow-15: 40px 28px 80px 0 rgba(0, 0, 0, 0.08);
+  --shadow-brand: 0 20px 50px rgba(127, 68, 159, 0.16);
+  --shadow-cta: 0 14px 34px rgba(252, 71, 71, 0.3);
+  --stack-cards-gap: 2rem;
+}
+
+.dark {
+  --color-split-text: #ffffff;
+}
